@@ -53,4 +53,6 @@ Git ignores `work/` by default. Keep recordings, lyrics, fonts and generated gly
 
 ---
 
+The [MIT License](LICENSE) covers the original code, documentation, website and example assets. Music, lyrics and fonts you add keep their own terms. See [Notices](NOTICE.md).
+
 [Production skill](SKILL.md) · [References and materials](guides/credits.md) · [More work ↗](https://j0912hq7-labs.github.io/j0912hq7-Labs/en.html)

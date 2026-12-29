@@ -2,6 +2,7 @@
   "name": "pixelblock-mv",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Lyric videos in two worlds. A pixel stage and a WebGL voxel set, driven by one timeline.",
   "type": "module",
   "engines": { "node": ">=22.12" },

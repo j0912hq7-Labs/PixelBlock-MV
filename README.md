@@ -53,4 +53,6 @@ Git 默认忽略 `work/`。请把自己的录音、歌词、字体和生成的�
 
 ---
 
+本项目的原创代码、文档、官网和示例素材按 [MIT 许可证](LICENSE) 发布。自行添加的音乐、歌词和字体适用各自的许可。详见[版权与许可](NOTICE.md)。
+
 [制作技能](SKILL.md) · [创作参考与素材](guides/credits.md) · [更多作品 ↗](https://j0912hq7-labs.github.io/j0912hq7-Labs/)

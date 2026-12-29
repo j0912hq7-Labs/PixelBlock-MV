@@ -53,4 +53,6 @@ node scripts/shorts.mjs work/lightkeeper work/lightkeeper/exports/shorts
 
 ---
 
+이 프로젝트에서 직접 만든 코드, 문서, 웹사이트와 예제 소재에는 [MIT 라이선스](LICENSE)가 적용됩니다. 직접 추가한 음원, 가사와 글꼴에는 각자의 이용 조건이 적용됩니다. 자세한 내용은 [저작권과 라이선스](NOTICE.md)를 참고하세요.
+
 [제작 스킬](SKILL.md) · [참고 자료와 소재](guides/credits.md) · [다른 작업 ↗](https://j0912hq7-labs.github.io/j0912hq7-Labs/ko.html)
