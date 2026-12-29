@@ -6,6 +6,8 @@
 
 **One song, two worlds**　Orbit a lighthouse built from blocks. Cut to a handful of pixels glowing in the keeper’s hand. One lyric timeline drives both scenes, with separate framing for landscape and portrait.
 
+<sub><a href="LICENSE">MIT (author’s work only)</a> · <a href="NOTICE.md">Scope and third-party notices</a></sub>
+
 <a href="https://j0912hq7-labs.github.io/PixelBlock-MV/en.html#film"><img src="site/media/block.webp" width="49%" alt="Voxels · Orbit the island"></a> <a href="https://j0912hq7-labs.github.io/PixelBlock-MV/en.html#film"><img src="site/media/landscape.webp" width="49%" alt="Pixel art · Follow the light"></a>
 
 **A silent, 12-second study.** Six shots give each world six seconds. Pick a shot or pause and switch between 16:9 and 9:16 to compare the two cameras at the same moment.
@@ -53,6 +55,6 @@ Git ignores `work/` by default. Keep recordings, lyrics, fonts and generated gly
 
 ---
 
-The [MIT License](LICENSE) covers the original code, documentation, website and example assets. Music, lyrics and fonts you add keep their own terms. See [Notices](NOTICE.md).
+The [MIT licence](LICENSE) applies only to original work that j0912hq7-Labs owns and can license separately. Third-party materials retain their original licences and attribution requirements. Music, lyrics and fonts you add keep their own terms. See [scope and third-party notices](NOTICE.md).
 
 [Production skill](SKILL.md) · [References and materials](guides/credits.md) · [More work ↗](https://j0912hq7-labs.github.io/j0912hq7-Labs/en.html)

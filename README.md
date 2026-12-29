@@ -6,6 +6,8 @@
 
 **一首歌，两个世界**　远看，方块搭起整座海岛。走近，像素画出手里那一点灯火。用同一条歌词时间轴编排动作和字幕，横屏和竖屏各有自己的机位。
 
+<sub><a href="LICENSE">MIT（仅限作者原创部分）</a> · <a href="NOTICE.md">许可范围与第三方声明</a></sub>
+
 <a href="https://j0912hq7-labs.github.io/PixelBlock-MV/#film"><img src="site/media/block.webp" width="49%" alt="方块远景 · 环绕海岛"></a> <a href="https://j0912hq7-labs.github.io/PixelBlock-MV/#film"><img src="site/media/landscape.webp" width="49%" alt="像素近景 · 看灯火亮起"></a>
 
 **12 秒无声样片。** 六个镜头，像素与三维方块各 6 秒。在播放器里按镜头跳转，或暂停后切换 16:9 和 9:16，对照同一时刻的两种构图。
@@ -53,6 +55,6 @@ Git 默认忽略 `work/`。请把自己的录音、歌词、字体和生成的�
 
 ---
 
-本项目的原创代码、文档、官网和示例素材按 [MIT 许可证](LICENSE) 发布。自行添加的音乐、歌词和字体适用各自的许可。详见[版权与许可](NOTICE.md)。
+[MIT 许可证](LICENSE) 仅适用于 j0912hq7-Labs 享有版权且可单独授权的原创部分。第三方内容沿用各自的原许可和署名要求。自行添加的音乐、歌词和字体也适用各自的许可。详见 [许可范围与第三方声明](NOTICE.md)。
 
 [制作技能](SKILL.md) · [创作参考与素材](guides/credits.md) · [更多作品 ↗](https://j0912hq7-labs.github.io/j0912hq7-Labs/)

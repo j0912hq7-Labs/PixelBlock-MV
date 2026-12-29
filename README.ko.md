@@ -6,6 +6,8 @@
 
 **한 곡, 두 세계**　멀리서는 블록으로 쌓은 등대가 보이고, 가까이 다가가면 등대지기의 손에서 작은 픽셀 불빛이 반짝입니다. 가사 타임라인 하나에 두 장면을 담고, 가로와 세로 화면의 구도는 따로 잡습니다.
 
+<sub><a href="LICENSE">저자 창작물에만 MIT 적용</a> · <a href="NOTICE.md">적용 범위 및 제3자 고지</a></sub>
+
 <a href="https://j0912hq7-labs.github.io/PixelBlock-MV/ko.html#film"><img src="site/media/block.webp" width="49%" alt="블록 · 섬 주위를 도는 카메라"></a> <a href="https://j0912hq7-labs.github.io/PixelBlock-MV/ko.html#film"><img src="site/media/landscape.webp" width="49%" alt="픽셀 · 손에 든 작은 불빛"></a>
 
 **12초 무음 영상입니다.** 여섯 장면 중 픽셀과 블록이 각각 6초씩 이어집니다. 원하는 장면을 고르거나 잠깐 멈춘 뒤 16:9와 9:16을 오가며 같은 순간의 구도를 비교해 보세요.
@@ -53,6 +55,6 @@ node scripts/shorts.mjs work/lightkeeper work/lightkeeper/exports/shorts
 
 ---
 
-이 프로젝트에서 직접 만든 코드, 문서, 웹사이트와 예제 소재에는 [MIT 라이선스](LICENSE)가 적용됩니다. 직접 추가한 음원, 가사와 글꼴에는 각자의 이용 조건이 적용됩니다. 자세한 내용은 [저작권과 라이선스](NOTICE.md)를 참고하세요.
+[MIT 라이선스](LICENSE)는 j0912hq7-Labs가 저작권을 보유하고 별도로 허가할 수 있는 창작물에만 적용됩니다. 제3자 자료에는 원래의 라이선스와 저작자 표시 조건이 그대로 적용됩니다. 직접 추가한 음원, 가사와 글꼴에도 각자의 이용 조건이 적용됩니다. 자세한 내용은 [적용 범위 및 제3자 고지](NOTICE.md)를 참고하세요.
 
 [제작 스킬](SKILL.md) · [참고 자료와 소재](guides/credits.md) · [다른 작업 ↗](https://j0912hq7-labs.github.io/j0912hq7-Labs/ko.html)
