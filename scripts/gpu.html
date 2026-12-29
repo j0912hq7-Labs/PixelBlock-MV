@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelBlock MV Local Renderer</title>
+  <style>
+    body { margin: 0; background: #12131a; color: #edecf1; font: 1rem system-ui, sans-serif; }
+    main { max-width: 78rem; margin: auto; padding: 1rem; }
+    #status { white-space: pre-wrap; overflow-wrap: anywhere; }
+    canvas { display: block; max-width: 100%; max-height: 82vh; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">Starting the local WebGL renderer…</p>
+    <canvas id="stage"></canvas>
+  </main>
+  <script type="module" nonce="__GPU_NONCE__">
+    const session = '__GPU_SESSION__';
+    const base = '/' + session + '/';
+    const status = document.getElementById('status');
+    const canvas = document.getElementById('stage');
+
+    async function request(route, body) {
+      const options = body === undefined ? {} : {
+        method: 'POST', body, headers: { 'X-PixelBlock-Session': session },
+      };
+      const response = await fetch(base + route, options);
+      if (!response.ok) throw new Error(`Renderer request failed (${response.status})`);
+      return response;
+    }
+
+    let renderer;
+    try {
+      const { orient, show: showPath, ss, width, height } = await (await request('config')).json();
+      const showUrl = showPath.split('/').map(encodeURIComponent).join('/');
+      const [{ default: show }, { makeFilm }, { VoxelRenderer, World }, { VITEMS }, data] = await Promise.all([
+        import(base + 'shared/' + showUrl),
+        import(base + 'shared/lib/film.js'),
+        import(base + 'shared/lib/voxel.js'),
+        import(base + 'shared/lib/voxkit.js'),
+        request('shared/data.json').then(response => response.json()),
+      ]);
+
+      const film = makeFilm(show, data, orient);
+      if (width !== film.W * film.U || height !== film.H * film.U) {
+        throw new Error('The browser and Node show disagree on the frame dimensions.');
+      }
+
+      renderer = new VoxelRenderer(canvas, { world: new World(2, 2, 2) },
+        { supersample: ss, width, height });
+      renderer.items = VITEMS;
+      await renderer.ready;
+      if (renderer.W !== width || renderer.H !== height) throw new Error('WebGL returned an unexpected canvas size.');
+
+      const worlds = new Map();
+      const pixels = new Uint8Array(width * height * 4);
+      status.textContent = 'Ready. Leave this page open until the command finishes.';
+      for (;;) {
+        const response = await request('next');
+        if (response.status === 204) continue;
+        const job = await response.json();
+        if (job.end) {
+          status.textContent = job.error ? `Rendering failed.\n${job.error}` : 'Rendering finished. You can close this tab.';
+          await request('closed', '').catch(() => {});
+          break;
+        }
+
+        const options = film.voxOpts(job.k, job.t);
+        let scene = options.scene;
+        if (typeof scene === 'string') {
+          if (!worlds.has(scene)) worlds.set(scene, show.worlds[scene]());
+          scene = worlds.get(scene);
+        }
+        renderer.useScene(scene);
+        renderer.render(options);
+        renderer.pixels(pixels);
+        if (renderer.gl.isContextLost()) throw new Error('The WebGL context was lost.');
+        await request('done/' + job.id, pixels);
+        if (job.id === 1 || job.id % 30 === 0) status.textContent = `Rendering… ${job.id} WebGL frames delivered.`;
+      }
+    } catch (error) {
+      const message = String(error.message || error);
+      status.textContent = 'Rendering failed.\n' + message;
+      await request('error', message.slice(0, 1500)).catch(() => {});
+    } finally {
+      renderer?.release?.();
+    }
+  </script>
+</body>
+</html>

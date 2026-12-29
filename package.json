@@ -1,0 +1,13 @@
+{
+  "name": "pixelblock-mv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lyric videos in two worlds. A pixel stage and a WebGL voxel set, driven by one timeline.",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/init.mjs work/lightkeeper",
+    "catalog": "node scripts/make_library_doc.mjs guides/library.md"
+  }
+}
